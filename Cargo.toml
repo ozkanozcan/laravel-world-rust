@@ -1,0 +1,76 @@
+[package]
+name = "laravel-world"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+authors = ["Özkan Özcan"]
+description = "OzSuite: World countries, states and cities with localized names, lookups and nearest-city search for Laravel Rust, with optional database seeding"
+repository = "https://github.com/ozkanozcan/laravel-world-rust"
+documentation = "https://docs.rs/laravel-world"
+readme = "README.md"
+keywords = ["laravel", "countries", "cities", "geonames", "ozsuite"]
+categories = ["web-programming", "database"]
+include = [
+    "src/**",
+    "examples/**",
+    "tests/**",
+    "data/**",
+    "database/**",
+    "build.rs",
+    "Cargo.toml",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE",
+]
+exclude = ["tools/**"]
+
+[features]
+default = ["laravel", "database"]
+# The Laravel Rust integration: config section, service provider, `WorldService` and the JSON routes for dependent
+# dropdowns. Works without a database, from the embedded data.
+laravel = ["dep:laravel-rust"]
+# Tables, models, migrations and the `world:seed` and `world:install` commands. The framework's `database` feature does
+# not compile without a backend in 0.1.4, so this enables the SQLite backend (also used by the tests). An application
+# enables its own backend on `laravel-rust`.
+database = [
+    "laravel",
+    "laravel-rust/database-sqlite",
+    "dep:flate2",
+    "dep:reqwest",
+    "dep:serde_json",
+    "dep:rustls",
+    "dep:tokio",
+    "dep:zip",
+]
+database-postgres = ["database", "laravel-rust/database-postgres"]
+database-mysql = ["database", "laravel-rust/database-mysql"]
+
+[dependencies]
+# Only here to pick flate2's pure Rust backend for `zip` (zip enables flate2 without a backend).
+flate2 = { version = "1", default-features = false, features = ["rust_backend"], optional = true }
+laravel-rust = { version = "0.1", default-features = false, optional = true }
+miniz_oxide = "0.8"
+# Same HTTP and TLS stack as laravel-rust, so applications compile one copy of each.
+reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider"], optional = true }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std"], optional = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", optional = true }
+thiserror = "2"
+tokio = { version = "1", features = ["fs", "io-util", "macros", "rt", "sync", "time"], optional = true }
+unicode-normalization = "0.1"
+# Pure Rust deflate (flate2 with miniz_oxide), no C libraries.
+zip = { version = "9", default-features = false, features = ["deflate-flate2"], optional = true }
+
+[dev-dependencies]
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time"] }
+wiremock = "0.6"
+
+[[example]]
+name = "plain"
+
+[[example]]
+name = "app"
+required-features = ["database"]

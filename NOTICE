@@ -1,0 +1,69 @@
+laravel-world data notices
+==========================
+
+The code of this crate is licensed under the MIT license (see LICENSE). The data files in `data/` are derived from
+the third-party sources below and are covered by their licenses.
+
+Geographic data supplied by GeoNames (https://www.geonames.org), licensed under CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/); modified (filtered and reformatted). Localized country names from the
+Unicode CLDR, Copyright Unicode, Inc., Unicode License V3 (https://www.unicode.org/license.txt).
+
+GeoNames
+--------
+
+Source: https://download.geonames.org/export/dump/ (countryInfo.txt, admin1CodesASCII.txt, cities15000.zip and
+cities500.zip). License: Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/
+
+Changes made: the files were filtered (retired country codes removed, only the columns the crate uses kept, cities
+without a known country dropped), normalized (the placeholder first-level division code 00 removed, time zones of a
+country collected from its cities, sorted by population) and reformatted into compressed tab separated files. The
+generator is in tools/generate.py of the source repository. The dates of the downloaded files are in data/VERSION.
+
+Larger city lists (cities1000, cities500, cities5000) are not part of this crate. The `world:install` command downloads
+them from GeoNames onto your own server at run time; that data stays under the GeoNames license, and you must give the
+same attribution wherever you publish it.
+
+Unicode CLDR
+------------
+
+Source: cldr-localenames-full 49.0.0 from https://github.com/unicode-org/cldr-json (territory display names in 24
+languages). The data files of that repository are released under the Unicode License V3, quoted here as its
+SPDX-License-Identifier Unicode-3.0 requires:
+
+Copyright 2001-2026 Unicode, Inc.
+
+NOTICE TO USER: Carefully read the following legal agreement. BY
+DOWNLOADING, INSTALLING, COPYING OR OTHERWISE USING DATA FILES, AND/OR
+SOFTWARE, YOU UNEQUIVOCALLY ACCEPT, AND AGREE TO BE BOUND BY, ALL OF THE
+TERMS AND CONDITIONS OF THIS AGREEMENT. IF YOU DO NOT AGREE, DO NOT
+DOWNLOAD, INSTALL, COPY, DISTRIBUTE OR USE THE DATA FILES OR SOFTWARE.
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of data files and any associated documentation (the "Data Files") or
+software and any associated documentation (the "Software") to deal in the
+Data Files or Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, and/or sell
+copies of the Data Files or Software, and to permit persons to whom the
+Data Files or Software are furnished to do so, provided that either (a)
+this copyright and permission notice appear with all copies of the Data
+Files or Software, or (b) this copyright and permission notice appear in
+associated Documentation.
+
+THE DATA FILES AND SOFTWARE ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF
+THIRD PARTY RIGHTS.
+
+IN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS NOTICE
+BE LIABLE FOR ANY CLAIM, OR ANY SPECIAL INDIRECT OR CONSEQUENTIAL DAMAGES,
+OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,
+WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
+ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THE DATA
+FILES OR SOFTWARE.
+
+Except as contained in this notice, the name of a copyright holder shall
+not be used in advertising or otherwise to promote the sale, use or other
+dealings in these Data Files or Software without prior written
+authorization of the copyright holder.
+
+SPDX-License-Identifier: Unicode-3.0

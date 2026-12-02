@@ -1,0 +1,24 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project follows
+[Semantic Versioning](https://semver.org/) (0.x releases may change the API between minor versions).
+
+## [0.1.0] - 2026-12-02
+
+First release.
+
+### Added
+
+- Embedded data: 250 countries (GeoNames `countryInfo`, names in 24 languages from the Unicode CLDR), 3865 states
+  (GeoNames admin1) and 34256 cities (GeoNames `cities15000`), as compressed tab separated files decoded on first use.
+- Framework-independent core: `Country`, `State`, `City`, `World`; lookups by ISO code and by name (case and accent
+  insensitive), states of a country, cities of a state or country, city search by prefix, nearest city by haversine
+  scan, flag emoji from the alpha-2 code, `fold`, `haversine_km` and a GeoNames line parser.
+- `laravel` feature: `WorldServiceProvider`, `WorldConfig` (`WORLD_LOCALE`, `WORLD_CITIES_SOURCE`,
+  `WORLD_GEONAMES_URL`, `WORLD_INSTALL_TIMEOUT`, `WORLD_INSTALL_MAX_MB`), the `WorldService` singleton and JSON routes for
+  country, state and city dropdowns.
+- `database` feature: `countries`, `states` and `cities` migrations and models, `world:seed`, and `world:install
+  --cities=500|1000|5000|15000`, which downloads a GeoNames list at run time (size limited, format checked, streamed,
+  upserted).
+- `NOTICE` with the GeoNames (CC BY 4.0) and Unicode License V3 notices, and `tools/generate.py` to regenerate the data.
