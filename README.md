@@ -50,8 +50,8 @@ laravel migrate
 laravel world:seed
 ```
 
-The database part needs a backend. The crate enables `database-sqlite` on `laravel-rust`; enable your own backend on
-`laravel-rust` in your application, or use the `database-postgres` / `database-mysql` features of this crate.
+The database part needs a backend: the default `sqlite` feature, or `postgres` / `mysql` with
+`default-features = false` (see Feature flags).
 
 ## Configuration
 
@@ -154,8 +154,20 @@ the GeoNames license, show the notice in "Data and licenses" wherever you publis
 | Feature | Default | Adds |
 | --- | --- | --- |
 | `laravel` | yes | `WorldServiceProvider`, `WorldConfig`, `WorldService`, the JSON routes. Works without a database. |
-| `database` | yes | Tables, models, migrations, `world:seed`, `world:install`, the `database` cities source. Enables `database-sqlite` on `laravel-rust`, a pure Rust zip reader and `reqwest`. |
-| `database-postgres`, `database-mysql` | no | Also enable that backend on `laravel-rust`. |
+| `database` | yes | Tables, models, migrations, `world:seed`, `world:install`, the `database` cities source. Enables `laravel-rust/database` (no backend), a pure Rust zip reader and `reqwest`. |
+| `sqlite` | yes | `database` on the SQLite backend of `laravel-rust`. |
+| `postgres` | no | `database` on the PostgreSQL backend. |
+| `mysql` | no | `database` on the MySQL backend. |
+
+`laravel-rust` 0.1.4 does not compile its `database` feature without a backend, so one of `sqlite` (default), `postgres` or
+`mysql` must be on, or you enable a backend on `laravel-rust` yourself. For a PostgreSQL application:
+
+```toml
+laravel-world = { version = "0.1", default-features = false, features = ["laravel", "postgres"] }
+```
+
+(`database-postgres` and `database-mysql` still work as aliases.) With neither `database` nor a backend you still get
+`WorldService` and the JSON routes from the embedded data.
 
 `--no-default-features` is the framework-free core (`miniz_oxide`, `unicode-normalization`, `serde`, `thiserror`; no C
 libraries).
