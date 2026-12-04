@@ -212,6 +212,14 @@ The code is MIT. The `NOTICE` file carries the full notices and describes the ch
 
 OzSuite is a family of open-source packages for Laravel Rust, maintained by Özkan Özcan. The full, up-to-date list lives at [ozkanozcan/laravel-rust-packages](https://github.com/ozkanozcan/laravel-rust-packages).
 
+## Support and custom work
+
+This package is built and maintained by [Özkan Özcan](https://ozkanozcan.com). See it running in the
+[live demo](https://rustdemo.ozkanozcan.com).
+
+Need a fix sooner, a custom feature, a port of another Laravel package, or a project moved to Laravel Rust?
+[Hire me](https://ozkanozcan.com/laravel-rust/?utm_source=github&utm_medium=readme&utm_campaign=laravel-world-rust): I reply within one working day.
+
 ## License
 
 MIT, see [LICENSE](LICENSE). Data licenses: see "Data and licenses" and [NOTICE](NOTICE).
