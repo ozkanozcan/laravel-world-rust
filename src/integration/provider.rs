@@ -22,6 +22,8 @@ use crate::integration::service::WorldService;
 #[derive(Debug, Clone, Copy, Default)]
 pub struct WorldServiceProvider;
 
+::laravel::db::migrations!(fn migrations = "database/migrations");
+
 impl ServiceProvider for WorldServiceProvider {
     fn config(&self, config: &mut Config, env: &Env) {
         config.discover(env!("CARGO_CRATE_NAME"), env);
@@ -29,7 +31,7 @@ impl ServiceProvider for WorldServiceProvider {
 
     fn register(&self, app: &mut Registrar) {
         #[cfg(feature = "database")]
-        app.migrations().add(::laravel::db::migrations!("database/migrations"));
+        app.migrations().add(migrations());
 
         app.singleton(async |app| Ok(WorldService::new(app.config().section::<WorldConfig>().clone())));
 
